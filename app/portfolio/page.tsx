@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import HeroCanvas from "@/components/HeroCanvas";
 import PortfolioCard from "@/components/portfolio/PortfolioCard";
@@ -11,21 +12,10 @@ import FloatingWidgets from "@/components/FloatingWidgets";
 import Modals from "@/components/Modals";
 import {
   PORTFOLIO_PROJECTS,
-  PortfolioCategory,
   PortfolioProject,
 } from "@/data/portfolioData";
 
-const CATEGORIES: PortfolioCategory[] = [
-  "Todos",
-  "Websites",
-  "Mobile",
-  "Sistemas Web",
-  "IA & Automação",
-];
-
 export default function PortfolioPage() {
-  const [selectedCategory, setSelectedCategory] =
-    useState<PortfolioCategory>("Todos");
   const [activeProject, setActiveProject] = useState<PortfolioProject | null>(
     null
   );
@@ -34,10 +24,7 @@ export default function PortfolioPage() {
     "Websites profissionais"
   );
 
-  const filteredProjects =
-    selectedCategory === "Todos"
-      ? PORTFOLIO_PROJECTS
-      : PORTFOLIO_PROJECTS.filter((p) => p.category === selectedCategory);
+  const filteredProjects = PORTFOLIO_PROJECTS;
 
   const handleSelectServiceAndScroll = (serviceName?: string) => {
     if (serviceName) {
@@ -84,9 +71,8 @@ export default function PortfolioPage() {
           </h1>
 
           <p className="text-base sm:text-[17px] text-zinc-500 max-w-2xl mx-auto leading-relaxed mb-8">
-            Explore websites, aplicações mobile, sistemas web e soluções de
-            automação desenvolvidos com foco em desempenho, clareza e
-            crescimento.
+            Explore projetos de websites profissionais e sistemas web,
+            desenvolvidos com foco em desempenho, clareza e crescimento.
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-3">
@@ -97,12 +83,12 @@ export default function PortfolioPage() {
             >
               Solicitar orçamento →
             </button>
-            <a
+            <Link
               href="/"
               className="bg-white border border-zinc-200 hover:border-[#09090B] text-[#09090B] font-semibold text-sm px-6 py-3.5 rounded-full transition-colors"
             >
               Voltar ao início
-            </a>
+            </Link>
           </div>
         </div>
       </section>
@@ -119,26 +105,6 @@ export default function PortfolioPage() {
               <h2 className="text-2xl sm:text-3xl font-extrabold text-[#09090B] tracking-tight">
                 O que já construímos
               </h2>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-2">
-              {CATEGORIES.map((category) => {
-                const isActive = selectedCategory === category;
-                return (
-                  <button
-                    key={category}
-                    type="button"
-                    onClick={() => setSelectedCategory(category)}
-                    className={`px-4 py-2 rounded-full text-xs font-bold transition-all ${
-                      isActive
-                        ? "pink-gradient-btn text-white"
-                        : "bg-white border border-zinc-200 text-zinc-600 hover:border-[#FF1E7A] hover:text-[#FF1E7A]"
-                    }`}
-                  >
-                    {category}
-                  </button>
-                );
-              })}
             </div>
           </div>
 

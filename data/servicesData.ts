@@ -6,8 +6,7 @@ export interface ServiceItem {
   deliverables: string[];
   timeline: string;
   featured?: boolean;
-  extra?: boolean;
-  mockupType: "websites" | "mobile" | "systems" | "ai" | "design" | "cloud";
+  mockupType: "websites" | "consulting" | "systems";
 }
 
 export const SERVICES_DATA: ServiceItem[] = [
@@ -29,21 +28,21 @@ export const SERVICES_DATA: ServiceItem[] = [
     mockupType: "websites",
   },
   {
-    id: "mobile",
-    title: "Aplicações mobile",
+    id: "consulting",
+    title: "Consultoria Web",
     shortDesc:
-      "Apps Android e iOS para o seu negócio, lojistas e clientes.",
+      "Orientação estratégica para melhorar a presença e os resultados digitais do seu negócio.",
     fullDesc:
-      "Aplicações nativas e multiplataforma de alta fluidez com notificações push, pagamentos integrados, geolocalização e publicação nas lojas oficiais.",
+      "Analisamos os objetivos e a presença digital da sua empresa para recomendar soluções web práticas, definir prioridades e apoiar decisões tecnológicas.",
     deliverables: [
-      "Apps iOS e Android sincronizados",
-      "Integração com gateways de pagamento",
-      "Autenticação biométrica e segurança",
-      "Publicação App Store & Google Play",
+      "Análise da presença digital atual",
+      "Recomendações de tecnologia e melhorias",
+      "Plano de prioridades para o seu projeto web",
+      "Acompanhamento e orientação especializada",
     ],
-    timeline: "4 a 8 semanas",
+    timeline: "Sob consulta",
     featured: true,
-    mockupType: "mobile",
+    mockupType: "consulting",
   },
   {
     id: "systems",
@@ -61,56 +60,5 @@ export const SERVICES_DATA: ServiceItem[] = [
     timeline: "6 a 12 semanas",
     featured: true,
     mockupType: "systems",
-  },
-  {
-    id: "ai",
-    title: "Automação & IA",
-    shortDesc:
-      "Agentes inteligentes, chatbots e fluxos automatizados 24/7.",
-    fullDesc:
-      "Implementamos assistentes com IA generativa integrados ao WhatsApp, CRM e ERP para responder clientes, qualificar leads e eliminar tarefas manuais.",
-    deliverables: [
-      "Agentes treinados com dados da empresa",
-      "Integração WhatsApp Business API",
-      "Automação de faturamento e suporte",
-      "Métricas de atendimento em tempo real",
-    ],
-    timeline: "1 a 3 semanas",
-    extra: true,
-    mockupType: "ai",
-  },
-  {
-    id: "design",
-    title: "Design UI/UX & Marca",
-    shortDesc:
-      "Identidade visual, protótipos interativos e sistemas de design.",
-    fullDesc:
-      "Criamos interfaces intuitivas e memoráveis que aumentam a retenção de utilizadores e posicionam a sua empresa como referência no setor.",
-    deliverables: [
-      "Design System completo no Figma",
-      "Protótipos navegáveis testados",
-      "Identidade visual e guia de marca",
-      "Micro-interações e acessibilidade",
-    ],
-    timeline: "2 a 3 semanas",
-    extra: true,
-    mockupType: "design",
-  },
-  {
-    id: "cloud",
-    title: "Cloud & Infraestrutura",
-    shortDesc:
-      "Servidores escaláveis, DevOps, segurança e monitorização contínua.",
-    fullDesc:
-      "Migração, otimização e gestão de servidores em nuvem com alta disponibilidade, proteção DDoS e pipelines automáticos de deploy.",
-    deliverables: [
-      "Arquitetura AWS / Google Cloud / Vercel",
-      "CI/CD automatizado sem downtime",
-      "Monitorização 24/7 com alertas",
-      "Hardening e conformidade de dados",
-    ],
-    timeline: "1 a 2 semanas",
-    extra: true,
-    mockupType: "cloud",
   },
 ];

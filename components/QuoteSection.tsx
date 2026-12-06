@@ -104,21 +104,9 @@ export default function QuoteSection({
                     <option value="Websites profissionais">
                       Websites profissionais
                     </option>
-                    <option value="Aplicações mobile">Aplicações mobile</option>
+                    <option value="Consultoria Web">Consultoria Web</option>
                     <option value="Sistemas Web">
-                      Sistemas Web (CRM, ERP, Gestão)
-                    </option>
-                    <option value="Automação & IA">
-                      Automação & Inteligência Artificial
-                    </option>
-                    <option value="Design UI/UX & Marca">
-                      Design UI/UX & Marca
-                    </option>
-                    <option value="Cloud & Infraestrutura">
-                      Cloud & Infraestrutura
-                    </option>
-                    <option value="Agendamento de Reunião">
-                      Agendamento de Reunião
+                      Criação de Sistemas Web
                     </option>
                   </select>
                 </div>

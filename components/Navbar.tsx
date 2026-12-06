@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 
 interface NavbarProps {
   onOpenClientArea: () => void;
@@ -18,16 +19,13 @@ export default function Navbar({
       <div className="max-w-6xl mx-auto bg-white/95 backdrop-blur-md border border-[#FF1E7A]/20 rounded-full nav-pill-shadow px-4 sm:px-6 h-16 flex items-center justify-between transition-all">
         {/* Logo CLC Tecnologias */}
         <a href="/" className="flex items-center gap-2.5 group shrink-0">
-          <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-[#09090B] via-[#FF1E7A] to-[#FF66A3] flex items-center justify-center shadow-sm">
-            <svg className="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none">
-              <path
-                d="M4 13C6.5 8.5 11.5 7 16 9.5M8 17.5C11.5 19.5 16.5 18 19.5 13.5"
-                stroke="currentColor"
-                strokeWidth="2.6"
-                strokeLinecap="round"
-              />
-            </svg>
-          </div>
+          <Image
+            src="/site/logo.png"
+            alt=""
+            width={40}
+            height={40}
+            className="w-9 h-9 object-contain shrink-0"
+          />
           <div className="flex flex-col leading-none">
             <span className="text-[19px] font-extrabold tracking-tight text-[#09090B]">
               CLC<span className="text-[#FF1E7A]">Tecnologias</span>

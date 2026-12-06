@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import { SERVICES_DATA, ServiceItem } from "@/data/servicesData";
 
 interface ServicesSectionProps {
@@ -10,12 +9,6 @@ interface ServicesSectionProps {
 export default function ServicesSection({
   onOpenServiceModal,
 }: ServicesSectionProps) {
-  const [showAll, setShowAll] = useState(false);
-
-  const visibleServices = showAll
-    ? SERVICES_DATA
-    : SERVICES_DATA.filter((s) => !s.extra);
-
   const renderMockup = (type: ServiceItem["mockupType"]) => {
     switch (type) {
       case "websites":
@@ -46,42 +39,6 @@ export default function ServicesSection({
             <div className="absolute right-3 bottom-0 w-[20%] h-[62%] bg-[#09090B] rounded-t-xl border border-zinc-700 p-1.5 shadow-xl">
               <div className="w-4 h-0.5 bg-zinc-700 mx-auto rounded-full mb-2" />
               <div className="w-full h-8 rounded bg-[#FF1E7A]/20 border border-[#FF1E7A]/40" />
-            </div>
-          </div>
-        );
-
-      case "mobile":
-        return (
-          <div className="relative w-full h-full flex items-center justify-center gap-3">
-            <div className="w-[34%] h-[88%] bg-white rounded-2xl border-[3px] border-[#09090B] p-2 shadow-2xl flex flex-col justify-between -rotate-3">
-              <div className="w-8 h-1 bg-zinc-200 rounded-full mx-auto" />
-              <div className="grid grid-cols-2 gap-1.5 my-auto">
-                <div className="h-7 rounded-lg bg-[#FFF0F6] border border-[#FF1E7A]/20 flex items-center justify-center text-[8px] font-bold text-[#FF1E7A]">
-                  Pay
-                </div>
-                <div className="h-7 rounded-lg bg-zinc-100 flex items-center justify-center text-[8px] font-bold text-[#09090B]">
-                  Shop
-                </div>
-                <div className="h-7 rounded-lg bg-zinc-100 flex items-center justify-center text-[8px] font-bold text-[#09090B]">
-                  Track
-                </div>
-                <div className="h-7 rounded-lg bg-[#FF1E7A] flex items-center justify-center text-[8px] font-bold text-white">
-                  CLC
-                </div>
-              </div>
-              <div className="h-1.5 w-10 bg-zinc-900 rounded-full mx-auto" />
-            </div>
-            <div className="w-[34%] h-[84%] bg-[#09090B] rounded-2xl border-2 border-zinc-700 p-2 shadow-2xl flex flex-col justify-between rotate-3 translate-y-2">
-              <div className="w-6 h-1 bg-zinc-700 rounded-full mx-auto" />
-              <div className="text-center my-auto">
-                <div className="w-7 h-7 rounded-full bg-[#FF1E7A] text-white font-extrabold text-[9px] flex items-center justify-center mx-auto mb-1.5">
-                  CLC
-                </div>
-                <div className="text-[8px] font-bold text-white">
-                  App iOS & Android
-                </div>
-              </div>
-              <div className="h-1 w-8 bg-zinc-700 rounded-full mx-auto" />
             </div>
           </div>
         );
@@ -120,61 +77,29 @@ export default function ServicesSection({
           </div>
         );
 
-      case "ai":
+      case "consulting":
         return (
-          <div className="w-[80%] h-[82%] bg-[#09090B] rounded-xl border border-zinc-700 p-3 flex flex-col justify-between shadow-xl">
+          <div className="w-[80%] h-[82%] bg-white rounded-xl border border-zinc-200 p-3 flex flex-col justify-between shadow-xl">
             <div className="flex items-center justify-between">
-              <span className="text-[9px] font-bold text-[#FF1E7A]">
-                ● CLC AI Agent
+              <span className="text-[9px] font-bold text-[#09090B]">
+                Estratégia Web
               </span>
-              <span className="text-[8px] text-zinc-400">24/7 Ativo</span>
+              <span className="text-[8px] text-[#FF1E7A] font-bold">
+                CLC Consultoria
+              </span>
             </div>
-            <div className="space-y-1.5 my-auto">
-              <div className="bg-zinc-800 text-zinc-200 text-[8px] px-2.5 py-1.5 rounded-lg w-3/4">
-                Automatizar atendimento e vendas?
+            <div className="space-y-2 my-auto">
+              <div className="h-2 w-full rounded bg-zinc-100 overflow-hidden">
+                <div className="h-full w-4/5 rounded bg-[#FF1E7A]" />
               </div>
-              <div className="bg-[#FF1E7A] text-white text-[8px] font-semibold px-2.5 py-1.5 rounded-lg w-4/5 ml-auto">
-                Fluxo IA configurado em tempo real.
-              </div>
-            </div>
-          </div>
-        );
-
-      case "design":
-        return (
-          <div className="w-[80%] h-[82%] bg-white rounded-xl p-3 flex items-center justify-between gap-2 shadow-xl">
-            <div className="space-y-1.5 flex-1">
-              <div className="h-3 w-16 rounded bg-[#09090B]" />
-              <div className="h-2 w-24 rounded bg-zinc-200" />
-              <div className="flex gap-1.5 pt-1">
-                <span className="w-5 h-5 rounded-full bg-[#FF1E7A]" />
-                <span className="w-5 h-5 rounded-full bg-[#09090B]" />
-                <span className="w-5 h-5 rounded-full bg-zinc-200" />
+              <div className="grid grid-cols-3 gap-1.5">
+                <div className="h-8 rounded bg-[#FFF0F6] border border-[#FF1E7A]/20" />
+                <div className="h-8 rounded bg-zinc-50 border border-zinc-100" />
+                <div className="h-8 rounded bg-zinc-50 border border-zinc-100" />
               </div>
             </div>
-            <div className="w-20 h-20 rounded-2xl bg-[#FFF0F6] border border-[#FF1E7A]/30 flex items-center justify-center font-extrabold text-[#FF1E7A] text-xs">
-              UI/UX
-            </div>
-          </div>
-        );
-
-      case "cloud":
-        return (
-          <div className="w-[80%] h-[82%] bg-[#09090B] rounded-xl border border-zinc-700 p-3 flex flex-col justify-between shadow-xl">
-            <div className="flex justify-between items-center text-[8px] text-zinc-400">
-              <span>CLUSTER LUANDA-01</span>
-              <span className="text-emerald-400 font-bold">99.99% UP</span>
-            </div>
-            <div className="grid grid-cols-3 gap-2 my-auto">
-              <div className="h-10 rounded bg-zinc-900 border border-[#FF1E7A]/40 flex items-center justify-center text-[8px] text-white font-bold">
-                Node 01
-              </div>
-              <div className="h-10 rounded bg-zinc-900 border border-[#FF1E7A]/40 flex items-center justify-center text-[8px] text-white font-bold">
-                Node 02
-              </div>
-              <div className="h-10 rounded bg-[#FF1E7A] flex items-center justify-center text-[8px] text-white font-bold">
-                Auto-Scale
-              </div>
+            <div className="text-[8px] font-semibold text-zinc-500">
+              Análise · Planeamento · Crescimento
             </div>
           </div>
         );
@@ -197,22 +122,15 @@ export default function ServicesSection({
               O que fazemos por si
             </h2>
             <p className="text-zinc-500 text-base">
-              Soluções digitais completas, da estratégia à entrega.
+              Websites profissionais, consultoria web e sistemas web.
             </p>
           </div>
 
-          <button
-            type="button"
-            onClick={() => setShowAll(!showAll)}
-            className="self-start sm:self-auto inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white border border-zinc-200 text-xs font-bold text-[#09090B] hover:border-[#FF1E7A] hover:text-[#FF1E7A] transition-colors shadow-2xs"
-          >
-            <span>{showAll ? "Ver menos ↑" : "Ver todos →"}</span>
-          </button>
         </div>
 
         {/* Grid de Cards de Serviços */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
-          {visibleServices.map((service, index) => (
+          {SERVICES_DATA.map((service, index) => (
             <article
               key={service.id}
               className="bg-white rounded-3xl border border-zinc-200/80 overflow-hidden shadow-xs hover:shadow-xl hover:shadow-[#FF1E7A]/8 transition-all duration-300 flex flex-col"

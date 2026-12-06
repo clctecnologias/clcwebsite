@@ -39,7 +39,7 @@ export function useCookieConsent() {
   );
   const [hasSavedConsent, setHasSavedConsent] = useState<boolean>(true);
   const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
-
+                  
   useEffect(() => {
     try {
       const raw = window.localStorage.getItem(STORAGE_KEY);

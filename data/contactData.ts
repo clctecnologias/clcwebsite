@@ -66,7 +66,7 @@ export const CONTACT_FAQS: FaqItem[] = [
   {
     question: "A CLC Tecnologias desenvolve projetos totalmente à medida?",
     answer:
-      "Sim. Desde websites institucionais e lojas online até aplicações mobile Android/iOS, sistemas ERP/CRM e automações com Inteligência Artificial.",
+      "Sim. Desenvolvemos websites profissionais e sistemas web à medida, e prestamos consultoria web para orientar as decisões e prioridades digitais da sua empresa.",
   },
   {
     question: "Como funciona o acompanhamento após o lançamento?",

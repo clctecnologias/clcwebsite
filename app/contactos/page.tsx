@@ -282,17 +282,12 @@ export default function ContactPage() {
                     <option value="Solicitar orçamento de projeto">
                       Solicitar orçamento de projeto
                     </option>
-                    <option value="Websites & E-commerce">
-                      Websites & E-commerce
+                    <option value="Websites profissionais">
+                      Websites profissionais
                     </option>
-                    <option value="Aplicações Mobile (Android / iOS)">
-                      Aplicações Mobile (Android / iOS)
-                    </option>
-                    <option value="Sistemas Web (ERP / CRM / Gestão)">
-                      Sistemas Web (ERP / CRM / Gestão)
-                    </option>
-                    <option value="Automação & Inteligência Artificial">
-                      Automação & Inteligência Artificial
+                    <option value="Consultoria Web">Consultoria Web</option>
+                    <option value="Criação de Sistemas Web">
+                      Criação de Sistemas Web
                     </option>
                     <option value="Agendamento de Reunião">
                       Agendamento de Reunião

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { PortfolioProject } from "@/data/portfolioData";
 
 interface PortfolioCardProps {
@@ -14,6 +15,20 @@ export default function PortfolioCard({
   onSelectProject,
 }: PortfolioCardProps) {
   const renderMockup = () => {
+    if (project.image) {
+      return (
+        <div className="relative w-[92%] h-full rounded-xl overflow-hidden border border-zinc-200 bg-white shadow-xl">
+          <Image
+            src={project.image}
+            alt={project.title}
+            fill
+            sizes="(max-width: 768px) 90vw, (max-width: 1024px) 45vw, 360px"
+            className="object-cover object-top"
+          />
+        </div>
+      );
+    }
+
     switch (project.mockupVariant) {
       case "web":
         return (
@@ -72,7 +87,7 @@ export default function PortfolioCard({
           <div className="w-[84%] h-[84%] bg-white rounded-xl border border-zinc-200 p-3 shadow-xl flex flex-col justify-between">
             <div className="flex items-center justify-between border-b border-zinc-100 pb-1.5">
               <span className="text-[8px] font-extrabold text-[#09090B]">
-                Sistema & Painel
+                Sistema &amp; Painel
               </span>
               <span className="text-[8px] font-bold text-[#FF1E7A]">
                 Ativo
@@ -116,7 +131,6 @@ export default function PortfolioCard({
 
   return (
     <article className="bg-white rounded-3xl border border-zinc-200/80 overflow-hidden shadow-xs hover:shadow-xl hover:shadow-[#FF1E7A]/8 transition-all duration-300 flex flex-col">
-      {/* Topo Ilustrativo com Identidade Rosa & Preto */}
       <div
         className={`relative h-52 ${
           index % 2 === 1 ? "service-card-top-alt" : "service-card-top"
@@ -136,7 +150,6 @@ export default function PortfolioCard({
         </div>
       </div>
 
-      {/* Conteúdo do Card */}
       <div className="p-7 flex-1 flex flex-col justify-between">
         <div>
           <p className="text-[11px] font-bold uppercase tracking-wider text-zinc-400 mb-1.5">
@@ -149,7 +162,6 @@ export default function PortfolioCard({
             {project.summary}
           </p>
 
-          {/* Tags de Tecnologia */}
           <div className="flex flex-wrap gap-1.5 mb-6">
             {project.stack.map((tech) => (
               <span

@@ -1,5 +1,7 @@
 "use client";
 
+import Image from "next/image";
+
 interface FooterProps {
   onOpenClientArea?: () => void;
   onSelectServiceAndScroll?: (serviceName?: string) => void;
@@ -17,20 +19,13 @@ export default function Footer({
           {/* Coluna 1: Marca, Tagline e Redes Sociais */}
           <div className="lg:col-span-4 space-y-4">
             <a href="#" className="inline-flex items-center gap-2.5 group">
-              <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-[#09090B] via-[#FF1E7A] to-[#FF66A3] flex items-center justify-center shadow-xs">
-                <svg
-                  className="w-4 h-4 text-white"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                >
-                  <path
-                    d="M4 13C6.5 8.5 11.5 7 16 9.5M8 17.5C11.5 19.5 16.5 18 19.5 13.5"
-                    stroke="currentColor"
-                    strokeWidth="2.6"
-                    strokeLinecap="round"
-                  />
-                </svg>
-              </div>
+              <Image
+                src="/site/logo.png"
+                alt=""
+                width={40}
+                height={40}
+                className="w-9 h-9 object-contain shrink-0"
+              />
               <div className="flex flex-col leading-none">
                 <span className="text-[19px] font-extrabold tracking-tight text-[#09090B]">
                   CLC<span className="text-[#FF1E7A]">Tecnologias</span>
@@ -48,8 +43,10 @@ export default function Footer({
             {/* Ícones Sociais Circulares */}
             <div className="flex items-center gap-2.5 pt-1">
               <a
-                href="#orcamento"
+                href="https://www.facebook.com/profile.php?id=61565866584823"
                 aria-label="Facebook CLC Tecnologias"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="w-8 h-8 rounded-full border border-zinc-200 bg-white flex items-center justify-center text-zinc-700 hover:border-[#FF1E7A] hover:text-[#FF1E7A] hover:bg-[#FFF0F6] transition-colors"
               >
                 <svg className="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
